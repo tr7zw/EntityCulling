@@ -1,5 +1,6 @@
 package dev.tr7zw.entityculling.mixin;
 
+import dev.tr7zw.entityculling.versionless.api.*;
 import lombok.*;
 import net.minecraft.core.*;
 import net.minecraft.world.phys.*;
@@ -53,7 +54,7 @@ public class CullableMixin implements Cullable {
 
     @Override
     public boolean isCulled() {
-        if (!EntityCullingVersionlessBase.enabled)
+        if (!EntityCullingVersionlessBase.enabled || EntityCullingAPIVersionless.isRenderBypass())
             return false;
         return culled;
     }
@@ -65,7 +66,7 @@ public class CullableMixin implements Cullable {
 
     @Override
     public boolean isOutOfCamera() {
-        if (!EntityCullingVersionlessBase.enabled)
+        if (!EntityCullingVersionlessBase.enabled || EntityCullingAPIVersionless.isRenderBypass())
             return false;
         return outOfCamera;
     }
