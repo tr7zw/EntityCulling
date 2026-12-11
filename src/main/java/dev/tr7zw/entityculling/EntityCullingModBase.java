@@ -231,7 +231,20 @@ public abstract class EntityCullingModBase extends EntityCullingVersionlessBase 
                 return null;
             }
             cullable.setShouldEntityAppearGlowing(Minecraft.getInstance().shouldEntityAppearGlowing(entity));
-            cullable.setEc$BoundingBox(NMSCullingHelper.getCullingBox(entity));
+            AABB boundingBox = NMSCullingHelper.getCullingBox(entity);
+            // The lead is rendered as part of the leashed entity, extending to its holder.
+            // Vanilla's frustum culling accounts for this by also testing the holder's box
+            // (see EntityRenderer#shouldRender), so mirror that here by expanding the
+            // culling box to include the holder. Otherwise holding/leashing an occluded
+            // entity makes its lead disappear even where the holder end is visible.
+            Entity leashHolder = NMSCullingHelper.getLeashHolder(entity);
+            if (boundingBox != null && leashHolder != null) {
+                AABB leashHolderBox = NMSCullingHelper.getCullingBox(leashHolder);
+                if (leashHolderBox != null) {
+                    boundingBox = boundingBox.minmax(leashHolderBox);
+                }
+            }
+            cullable.setEc$BoundingBox(boundingBox);
             cullable.setEc$Position(entity.position());
             cullable.setEc$Velocity(entity.getDeltaMovement());
             return cullable;

@@ -54,6 +54,16 @@ public class NMSCullingHelper {
         //? }
     }
 
+    public static Entity getLeashHolder(Entity entity) {
+        //? if >= 1.21.1 {
+
+        return entity instanceof Leashable leashable ? leashable.getLeashHolder() : null;
+        //? } else {
+
+        /*return entity instanceof Mob mob ? mob.getLeashHolder() : null;
+        *///? }
+    }
+
     public static Vec3 getRenderOffset(EntityRenderer entityRenderer, Entity entity, float tickDelta) {
         //? if <= 1.21.1 {
 
