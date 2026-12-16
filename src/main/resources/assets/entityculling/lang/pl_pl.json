@@ -23,5 +23,7 @@
     "text.entityculling.blockEntityFrustumCulling": "Frustum culling bytów blokowych",
     "text.entityculling.blockEntityFrustumCulling.tooltip": "Gdy jest włączone, ekstrakcja stanu bytów blokowych będzie odrzucana na podstawie frustum kamery. Może to poprawić wydajność, jeśli Twój modloader lub inny mod nie robi tego już wcześniej.",
     "text.entityculling.forceDisplayCulling": "Wymuś culling display",
-    "text.entityculling.forceDisplayCulling.tooltip": "Gdy jest włączone, byty typu display bez bounding boxa otrzymają domyślny bounding box na potrzeby cullingu. Może to poprawić wydajność na mapach lub serwerach, które nie konfigurują poprawnie swoich bytów display, ale może powodować problemy wizualne."
+    "text.entityculling.forceDisplayCulling.tooltip": "Gdy jest włączone, byty typu display bez bounding boxa otrzymają domyślny bounding box na potrzeby cullingu. Może to poprawić wydajność na mapach lub serwerach, które nie konfigurują poprawnie swoich bytów display, ale może powodować problemy wizualne.",
+    "text.entityculling.solidLeaves": "Pełne liście",
+    "text.entityculling.solidLeaves.tooltip": "Gdy jest włączone, liście będą traktowane jako pełne bloki na potrzeby cullingu. Może to poprawić wydajność w lasach, ale również powodować problemy wizualne. Przydatne po wyłączeniu opcji „Przezroczyste liście” (See-Through Leaves) lub podczas korzystania z paczki zasobów dodającej krzaczaste liście."
 }
