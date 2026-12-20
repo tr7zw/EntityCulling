@@ -30,6 +30,9 @@ public class ECUtil {
     }
 
     public static boolean isOpaqueFullCube(BlockState state) {
+        if (state == null) {
+            return false;
+        }
         if (EntityCullingModBase.instance.config.solidLeaves && state.getBlock() instanceof LeavesBlock) {
             return true;
         }
